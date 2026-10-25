@@ -30,8 +30,8 @@
     stateVersion = "26.05";
 
     packages = [
+      pkgs.cinny-desktop
       pkgs.claude-code
-      pkgs.bitwig-studio
       pkgs.brightnessctl
       pkgs.curl
       pkgs.dust
