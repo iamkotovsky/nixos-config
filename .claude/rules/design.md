@@ -22,6 +22,7 @@ paths:
   - "modules/home/fastfetch.nix"
   - "modules/home/theme.nix"
   - "modules/home/session.nix"
+  - "modules/home/viewers.nix"
 ---
 
 # Desktop design system

@@ -67,6 +67,9 @@ in
 
     # Lets udiskie (see home/udiskie.nix) mount/unmount removable drives without root.
     udisks2.enable = true;
+
+    # Trash, network locations and MTP phones in GTK file choosers.
+    gvfs.enable = true;
   };
 
   security = {

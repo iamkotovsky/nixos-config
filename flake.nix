@@ -57,6 +57,10 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "hm-backup";
+              # A backup left from an earlier switch would otherwise block the
+              # next one when the same file needs backing up again (an app
+              # rewriting mimeapps.list, say).
+              overwriteBackup = true;
               extraSpecialArgs = { inherit theme username flakeDir; };
               users.${username} = import ./modules/home;
             };

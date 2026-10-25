@@ -18,6 +18,7 @@
     ./vesktop.nix
     ./theme.nix
     ./udiskie.nix
+    ./viewers.nix
     ./wallpaper.nix
     ./yazi.nix
     ./zsh.nix
