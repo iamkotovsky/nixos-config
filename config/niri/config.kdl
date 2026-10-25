@@ -107,7 +107,7 @@ layer-rule {
 // the panel, their cards request their own blur regions, so only xray is
 // turned off here.
 layer-rule {
-    match namespace="^quickshell-(notifications|osd|launcher)$"
+    match namespace="^quickshell-(notifications|osd|launcher|auth)$"
     background-effect {
         xray false
     }

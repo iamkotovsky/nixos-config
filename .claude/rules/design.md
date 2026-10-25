@@ -109,12 +109,12 @@ The same rule holds in every themed app: one accent, everything else neutral. Co
 
 - `shell.qml`: the desktop shell, per screen one of each window. It is Quickshell's default config, run by the `quickshell` user service; reach it with plain `quickshell ipc call ...`. `Theme.qml` here is the template: the installed config leaves it out and gets the rendered copy in its place.
 - `lock.qml` + `lock/`: the lock screen, a separate Quickshell process (the `lockscreen` unit from `modules/home/lockscreen.nix`) sharing `Theme` and `ui/`. `LockSurface` wraps `LockContent`, which can be previewed in an ordinary window. Never test it by locking before the PAM service (`quickshell-lock`) is deployed.
-- `windows/`: the layer windows: `Bar`, `ControlPanel`, `AppLauncher`, `OsdPopup`, `NotificationPopups`. A window is never named like a service (`AppLauncher` vs `Launcher`): both folders are imported together and the names would clash.
+- `windows/`: the layer windows: `Bar`, `ControlPanel`, `AppLauncher`, `OsdPopup`, `NotificationPopups`, `AuthPrompt` (the polkit password card: modal, Esc or its close button cancels). A window is never named like a service (`AppLauncher` vs `Launcher`): both folders are imported together and the names would clash.
 - `widgets/`: bar applets: `Pill` and everything built on it (`Clock`, `Workspaces`, `Tray`, `Language`, `StatusButton`).
 - `ui/`: reusable building blocks (below), not tied to any service.
 - `pages/`: control panel pages: `MainPage`, `WifiPage`, `SoundPage`, `BluetoothPage`, `PowerPage`.
 - `notifications/`: `NotificationCard` and its `NotificationHeader` / `NotificationActions`.
-- `services/`: singletons for state (`Audio`, `AudioPorts`, `Network`, `BluetoothState`, `Brightness`, `Power`, `Caffeine`, `Apps`, `Notifications`, `NiriEvents`, `Osd`, `ControlCenter`, `Launcher`, `Session`, `Icons`). No visuals here.
+- `services/`: singletons for state (`Audio`, `AudioPorts`, `Network`, `BluetoothState`, `Brightness`, `Power`, `Caffeine`, `Apps`, `Notifications`, `NiriEvents`, `Osd`, `ControlCenter`, `Launcher`, `Session`, `Icons`, `Auth` (the polkit agent)). No visuals here.
 - Subfolders import siblings relatively (`import "../ui"`) and `import ".."` for `Theme`. Keep files focused: a window file holds the window, a page holds its content, logic lives in services.
 - Use the named constants, not strings: `ControlCenter.openPage(ControlCenter.wifiPage)`, `ControlCenter.showing(...)`, `Osd.show(Osd.volume)`.
 
