@@ -20,6 +20,10 @@
     # Hard-links identical store files on a weekly timer, rather than on every
     # build like auto-optimise-store, so rebuilds stay fast.
     optimise.automatic = true;
+
+    # Flakes only: no nix-channel, and no channel paths on NIX_PATH, so
+    # `<nixpkgs>` and `nix-shell -p` resolve to this flake's nixpkgs.
+    channel.enable = false;
   };
 
   nixpkgs.config.allowUnfree = true;
