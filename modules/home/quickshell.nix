@@ -109,6 +109,15 @@ in
     };
 
     Service = {
+      # Quickshell probes its NetworkManager and UPower backends once, at
+      # startup. A rebuild restarts those daemons alongside the shell, and a
+      # shell that wins the race shows Wi-Fi off and no battery until
+      # restarted. Wait for their bus names first (bounded; `-` ignores a
+      # timeout).
+      ExecStartPre = map (name: "-${pkgs.glib.bin}/bin/gdbus wait --system --timeout 10 ${name}") [
+        "org.freedesktop.NetworkManager"
+        "org.freedesktop.UPower"
+      ];
       ExecStart = "${pkgs.quickshell}/bin/quickshell";
       Restart = "on-failure";
     };
