@@ -10,9 +10,12 @@ in
   programs = {
     git = {
       enable = true;
-      settings.user = {
-        name = "iamkotovsky";
-        email = "danilerem@gmail.com";
+      settings = {
+        user = {
+          name = "iamkotovsky";
+          email = "danilerem@gmail.com";
+        };
+        init.defaultBranch = "main";
       };
     };
 
